@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Antrenörlük temel eğitimi Kademe 1 sınavı için mobil uyumlu çalışma uygulaması. Beş dersin ünite ünite çoktan seçmeli soruları, süreli deneme sınavı, yanlış tekrarı, çevrilebilir tekrar kartları ve günlük çalışma planı var. Lacivert zemin üzerinde gök mavisi ve turuncu vurgulu, ilerleme halkalı bir sınav hazırlık uygulaması.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1726'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%234fb3e8' stroke-width='7'/%3E%3Cpath d='M32 14a18 18 0 0 1 18 18' fill='none' stroke='%23ff7a1a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--navy:#0b1726;--navy2:#13243b;--sky:#4fb3e8;--or:#ff7a1a;--bg:light-dark(#f3f7fb,#08121f);--card:light-dark(#ffffff,#10203a);--soft:light-dark(#eaf2f9,#172b47);--line:light-dark(#dbe6f0,#22395a);--ink:light-dark(#10223a,#e8f1fa);--mute:light-dark(#5a6e84,#93a9c2);--ok:light-dark(#16894c,#47d28a);--okbg:light-dark(#e2f6ea,#0f3326);--bad:light-dark(#d23b22,#ff8a73);--badbg:light-dark(#fde9e4,#3b1a16);--sh:light-dark(0 1px 2px rgba(16,34,58,.06),0 6px 20px rgba(16,34,58,.07),0 1px 2px rgba(0,0,0,.4));--r:18px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -434,9 +434,9 @@ legend{font:700 15px Outfit,sans-serif;margin-bottom:8px;padding:0}
 .nintro p{margin:0;color:#ffc2d4;font-size:17px}
 .nopen{background:#ff4d7e;border:0;color:#fff;font-size:18px;min-height:54px;padding:0 34px;border-radius:99px;box-shadow:0 10px 40px rgba(255,77,126,.5)}
 .nmsg{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));z-index:2;display:flex;justify-content:center;padding:0 18px;pointer-events:none}
-.nmsg div{max-width:560px;width:100%;background:rgba(20,4,16,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,120,160,.25);border-radius:22px;padding:18px 22px;font-size:clamp(16px,2.4vw,19px);line-height:1.55;min-height:3.4em;opacity:0;transform:translateY(20px);transition:opacity 1s,transform 1s}
+.nmsg div{max-width:560px;width:100%;max-height:52vh;overflow:auto;pointer-events:auto;white-space:pre-line;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(19px,2.8vw,22px)!important;line-height:1.42!important;background:rgba(20,4,16,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,120,160,.25);border-radius:22px;padding:18px 22px;font-size:clamp(16px,2.4vw,19px);line-height:1.55;min-height:3.4em;opacity:0;transform:translateY(20px);transition:opacity 1s,transform 1s}
 .nmsg div.show{opacity:1;transform:none}
-.nmsg .sig{display:block;text-align:right;color:#ff9ab8;font-family:Outfit,sans-serif;font-weight:600;margin-top:6px}
+.nmsg .sig{font-style:normal;display:block;text-align:right;color:#ff9ab8;font-family:Outfit,sans-serif;font-weight:600;margin-top:6px}
 .nmsg .cur{display:inline-block;width:2px;height:1.1em;background:#ff9ab8;vertical-align:-3px;margin-left:2px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 .nhint{position:absolute;top:calc(22px + env(safe-area-inset-top));left:18px;z-index:2;font-size:13px;color:#ffb3c9;opacity:0;transition:opacity 1s}
@@ -456,7 +456,7 @@ legend{font:700 15px Outfit,sans-serif;margin-bottom:8px;padding:0}
 .dtease{min-height:1.4em;margin:12px 0 0!important;font-size:14px;color:#ff9ab8!important;font-weight:600}
 .dyes .bigheart{width:90px;margin:0 auto 6px;display:block}
 .dyes .dbtn{min-height:52px;flex-direction:row}
-.nmore{pointer-events:auto;margin-top:12px;background:#ff4d7e;border:0;color:#fff;border-radius:99px;min-height:46px;padding:0 22px;font-weight:700;display:inline-flex}
+.nmore{font-style:normal;font-family:Inter,sans-serif;font-size:16px;pointer-events:auto;margin-top:12px;background:#ff4d7e;border:0;color:#fff;border-radius:99px;min-height:46px;padding:0 22px;font-weight:700;display:inline-flex}
 </style>
 <section class="view" id="v-nur" aria-label="Nur için">
  <canvas id="nc"></canvas>
@@ -817,7 +817,7 @@ $('#nprev').onclick=()=>stepNote(-1);$('#nnext').onclick=()=>stepNote(1);
 $('#ntoc').addEventListener('click',e=>{const a=e.target.closest('a[data-j]');if(!a)return;e.preventDefault();e.stopPropagation();const h=document.getElementById('b'+a.dataset.j);if(h)h.scrollIntoView({behavior:'smooth',block:'start'})});
 
 // ---- Nur
-const NR={on:false,raf:0,ps:[],fl:[],bu:[],shapes:[],si:0,last:0,started:false,W:0,H:0,dpr:1,typed:false};
+const NR={cyf:.42,sc:1,on:false,raf:0,ps:[],fl:[],bu:[],shapes:[],si:0,last:0,started:false,W:0,H:0,dpr:1,typed:false};
 const nc=$('#nc'),nx=nc.getContext('2d');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function heartPath(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.3);c.bezierCurveTo(x,y,x-s*.5,y-s*.05,x-s*.5,y+s*.25);c.bezierCurveTo(x-s*.5,y+s*.55,x-s*.1,y+s*.7,x,y+s*.95);c.bezierCurveTo(x+s*.1,y+s*.7,x+s*.5,y+s*.55,x+s*.5,y+s*.25);c.bezierCurveTo(x+s*.5,y-s*.05,x,y,x,y+s*.3);c.closePath()}
@@ -826,16 +826,16 @@ function sample(draw,maxN){
  const d=c.getImageData(0,0,W,H).data;let step=4,pts=[];
  for(;;){pts=[];for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step)if(d[(y*W+x)*4+3]>128)pts.push([x,y]);if(pts.length<=maxN||step>14)break;step++}
  return pts}
-function textShape(lines){return sample((c,W,H)=>{const area=Math.min(W*.9,900);let fs=Math.min(H*.36/lines.length,240);c.font=`800 ${fs}px Outfit,sans-serif`;
+function textShape(lines){return sample((c,W,H)=>{const area=Math.min(W*.9,900)*NR.sc;let fs=Math.min(H*.36/lines.length,240)*NR.sc;c.font=`800 ${fs}px Outfit,sans-serif`;
  const mw=Math.max(...lines.map(l=>c.measureText(l).width));if(mw>area){fs*=area/mw;c.font=`800 ${fs}px Outfit,sans-serif`}
- c.textAlign='center';c.textBaseline='middle';const cy=H*.42,lh=fs*1.02;lines.forEach((l,i)=>c.fillText(l,W/2,cy+(i-(lines.length-1)/2)*lh))},NR.N)}
-function heartShape(){return sample((c,W,H)=>{const s=Math.min(W*.62,H*.5,460);heartPath(c,W/2,H*.42-s*.5,s);c.fill()},NR.N)}
+ c.textAlign='center';c.textBaseline='middle';const cy=H*NR.cyf,lh=fs*1.02;lines.forEach((l,i)=>c.fillText(l,W/2,cy+(i-(lines.length-1)/2)*lh))},NR.N)}
+function heartShape(){return sample((c,W,H)=>{const s=Math.min(W*.62,H*.5,460)*NR.sc;heartPath(c,W/2,H*NR.cyf-s*.5,s);c.fill()},NR.N)}
+function rebuildShapes(){if(!NR.W)return;NR.shapes=[textShape(['Nur']),heartShape(),textShape(['Seni','seviyorum']),heartShape()];if(NR.started)assign(NR.si)}
 function nurResize(){
  const dpr=Math.min(window.devicePixelRatio||1,2);NR.dpr=dpr;const r=nc.getBoundingClientRect();
  NR.W=Math.max(1,Math.round(r.width));NR.H=Math.max(1,Math.round(r.height));nc.width=NR.W*dpr;nc.height=NR.H*dpr;nx.setTransform(dpr,0,0,dpr,0,0);
  NR.N=NR.W<600?900:1300;
- NR.shapes=[textShape(['Nur']),heartShape(),textShape(['Seni','seviyorum']),heartShape()];
- if(NR.started)assign(NR.si)}
+ rebuildShapes()}
 const HUES=[340,350,330,355,10,45];
 function assign(i){const t=NR.shapes[i];if(!t||!t.length)return;
  while(NR.ps.length<NR.N)NR.ps.push({x:Math.random()*NR.W,y:NR.H+Math.random()*200,vx:0,vy:0,h:HUES[Math.floor(Math.random()*HUES.length)],r:1.2+Math.random()*1.8,tx:0,ty:0,d:Math.random()*.06+.04});
@@ -852,7 +852,7 @@ function frame(t){
  if(NR.started){
   if(t-NR.last>4200){NR.si=(NR.si+1)%NR.shapes.length;NR.last=t;assign(NR.si);if(NR.si===2&&!NR.typed)typeMsg()}
   const beat=(NR.si%2===1)?1+0.045*Math.max(0,Math.sin(t/180))**8+0.03*Math.max(0,Math.sin(t/180-1.2))**8:1;
-  const cx=W/2,cy=H*.42;c.globalCompositeOperation='lighter';
+  const cx=W/2,cy=H*NR.cyf;c.globalCompositeOperation='lighter';
   for(const p of NR.ps){const tx=cx+(p.tx-cx)*beat,ty=cy+(p.ty-cy)*beat;p.vx=(p.vx+(tx-p.x)*p.d)*.82;p.vy=(p.vy+(ty-p.y)*p.d)*.82;p.x+=p.vx+(Math.random()-.5)*.4;p.y+=p.vy+(Math.random()-.5)*.4;
    c.fillStyle=`hsla(${p.h},95%,66%,.85)`;c.beginPath();c.arc(p.x,p.y,p.r,0,6.283);c.fill()}
  }
@@ -860,13 +860,31 @@ function frame(t){
  for(const b of NR.bu){b.x+=b.vx;b.y+=b.vy;b.vy+=.12;b.vx*=.98;b.l-=.016;c.globalAlpha=Math.max(0,b.l);c.fillStyle=`hsl(${b.h},95%,65%)`;heartPath(c,b.x,b.y,b.s);c.fill()}
  NR.bu=NR.bu.filter(b=>b.l>0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
 }
-const MSG=['Nur,','bin küsür soru çözdük ama hiçbirinin cevabı sen kadar net değil.','Antrenman ilkelerini ezberliyoruz ya, benimki çoktan belli: süreklilik ilkesi. Her gün, her set, hep sen.','20 Aralık\'ta o salona beraber gireceğiz, beraber çıkacağız. Sonra da hayatın bütün sınavlarına.','Seni seviyorum. Ciddi ciddi, no cap.'];
+const MSG=`Nur,
+bazı isimler söylenmez, yakılır.
+Seninki öyle.
+
+Sen gülünce bütün sorular kolaylaşıyor:
+doğru şık hep sen oluyorsun,
+gerisi çeldirici.
+
+Seni sevmenin bir yöntemi yok,
+yüklenme ilkesi gibi sadece:
+her gün biraz daha fazla.
+
+20 Aralık'ta o salona beraber gireceğiz,
+çıkarken el ele, ışığa doğru.
+Adın Nur ya,
+ben de ışığın peşinden giden
+inatçı bir pervaneyim.
+
+Seni seviyorum.`;
 let typeT=0;
-function typeMsg(){NR.typed=true;const box=$('#nmsg');box.classList.add('show');const full=MSG.join(' ');let i=0;clearInterval(typeT);
+function typeMsg(){NR.typed=true;const box=$('#nmsg');box.classList.add('show');const full=MSG;NR.cyf=.25;NR.sc=.62;rebuildShapes();let i=0;clearInterval(typeT);
  if(reduce){box.innerHTML=`${esc(full)}<span class="sig">Berkay</span><button class="nmore" id="nmore">Bir sorum var</button>`;$('#nmore').onclick=openDate;return}
- typeT=setInterval(()=>{i++;box.innerHTML=esc(full.slice(0,i))+(i<full.length?'<span class="cur"></span>':'<span class="sig">Berkay</span>');if(i>=full.length){clearInterval(typeT);setTimeout(()=>{if(NR.on&&!$('#nmsg .nmore')){box.insertAdjacentHTML('beforeend','<button class="nmore" id="nmore">Bir sorum var</button>');$('#nmore').onclick=openDate}},1200)}},42)}
+ typeT=setInterval(()=>{i++;box.scrollTop=box.scrollHeight;box.innerHTML=esc(full.slice(0,i))+(i<full.length?'<span class="cur"></span>':'<span class="sig">Berkay</span>');box.scrollTop=box.scrollHeight;if(i>=full.length){clearInterval(typeT);setTimeout(()=>{if(NR.on&&!$('#nmsg .nmore')){box.insertAdjacentHTML('beforeend','<button class="nmore" id="nmore">Bir sorum var</button>');$('#nmore').onclick=openDate;box.scrollTop=box.scrollHeight}},1200)}},34)}
 async function nurStart(){
- document.body.style.overflow='hidden';NR.on=true;NR.started=false;NR.typed=false;NR.si=0;NR.ps=[];NR.bu=[];NR.fl=[];
+ document.body.style.overflow='hidden';NR.on=true;NR.cyf=.42;NR.sc=1;NR.started=false;NR.typed=false;NR.si=0;NR.ps=[];NR.bu=[];NR.fl=[];
  $('#nintro').classList.remove('gone');$('#nmsg').classList.remove('show');resetDate();$('#nmsg').innerHTML='';$('#nhint').classList.remove('show');
  try{await document.fonts.load('800 100px Outfit')}catch(e){}
  nurResize();cancelAnimationFrame(NR.raf);
@@ -881,7 +899,7 @@ $('#nclose').onclick=()=>go('ana');
 let nrt=0;window.addEventListener('resize',()=>{if(!NR.on)return;clearTimeout(nrt);nrt=setTimeout(nurResize,200)});
 
 // ---- date teklifi
-const WA_NUM='';// Berkay'ın numarası: ülke koduyla, başında + olmadan (ör. 905xxxxxxxxx)
+const WA_NUM='905541790203';// Berkay'ın numarası: ülke koduyla, başında + olmadan (ör. 905xxxxxxxxx)
 const DMSG={kahve:'Berkay, kahve date\'e EVET ☕💗 Yer ve saat senden. – Nur',gym:'Berkay, gym date\'e varım 🏋️‍♀️💗 Leg day mi push day mi, sen seç. – Nur'};
 const waLink=t=>`https://wa.me/${WA_NUM}?text=${encodeURIComponent(t)}`;
 $('#d-kahve').href=waLink(DMSG.kahve);$('#d-gym').href=waLink(DMSG.gym);
