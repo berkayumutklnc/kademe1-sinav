@@ -441,18 +441,53 @@ legend{font:700 15px Outfit,sans-serif;margin-bottom:8px;padding:0}
 @keyframes blink{50%{opacity:0}}
 .nhint{position:absolute;top:calc(22px + env(safe-area-inset-top));left:18px;z-index:2;font-size:13px;color:#ffb3c9;opacity:0;transition:opacity 1s}
 .nhint.show{opacity:.8}
+.ndate{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:20px;background:rgba(13,3,16,.45);animation:in .5s ease}
+.dcard{width:min(440px,100%);background:rgba(30,6,24,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,120,160,.3);border-radius:26px;padding:26px 22px;text-align:center;box-shadow:0 20px 80px rgba(255,60,120,.25)}
+.dcard small{color:#ff9ab8;font-weight:700;font-size:13px}
+.dcard h3{font:700 clamp(24px,5vw,30px)/1.12 Outfit,sans-serif;margin:8px 0 6px;color:#fff}
+.dcard p{margin:0 0 18px;color:#ffd0de}
+.dopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;border-radius:18px;background:#ff4d7e;color:#fff;text-decoration:none;font:700 17px Outfit,sans-serif;box-shadow:0 8px 30px rgba(255,77,126,.45);transition:transform .25s}
+.dbtn:nth-child(2){background:#ff7a1a;box-shadow:0 8px 30px rgba(255,122,26,.4)}
+.dbtn svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dbtn:active{transform:scale(.96)}
+.dno{margin-top:14px;background:transparent;border:1px solid rgba(255,255,255,.25);color:#ffc2d4;border-radius:99px;min-height:40px;padding:0 18px;font-size:14px;transition:left .18s ease,top .18s ease,transform .18s}
+.dno.run{position:fixed;z-index:6;margin:0}
+.dtease{min-height:1.4em;margin:12px 0 0!important;font-size:14px;color:#ff9ab8!important;font-weight:600}
+.dyes .bigheart{width:90px;margin:0 auto 6px;display:block}
+.dyes .dbtn{min-height:52px;flex-direction:row}
+.nmore{pointer-events:auto;margin-top:12px;background:#ff4d7e;border:0;color:#fff;border-radius:99px;min-height:46px;padding:0 22px;font-weight:700;display:inline-flex}
 </style>
 <section class="view" id="v-nur" aria-label="Nur için">
  <canvas id="nc"></canvas>
  <button class="nclose" id="nclose">Kapat</button>
- <div class="nhint" id="nhint">Ekrana dokun</div>
+ <div class="nhint" id="nhint">Ekrana dokun, bir şey olacak</div>
  <div class="nintro" id="nintro">
   <svg class="bigheart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.2 1.7-2 3.2-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
-  <h2>Nur, bu köşe senin</h2>
-  <p>Küçük bir sürprizim var</p>
-  <button class="nopen" id="nopen">Aç</button>
+  <h2>Nur, bi' saniye dur</h2>
+  <p>Sorular bekleyebilir. Bu kısım sadece senin.</p>
+  <button class="nopen" id="nopen">Bas bakalım</button>
  </div>
  <div class="nmsg"><div id="nmsg"></div></div>
+ <div class="ndate" id="ndate" hidden>
+  <div class="dcard" id="dcard">
+   <small>Son bir soru</small>
+   <h3>20 Aralık'ta o sınavı beraber yıkınca…</h3>
+   <p>Kutlamayı nerede yapıyoruz?</p>
+   <div class="dopts">
+    <a class="dbtn" id="d-kahve" data-c="kahve" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg>Kahve date</a>
+    <a class="dbtn" id="d-gym" data-c="gym" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12"/></svg>Gym date</a>
+   </div>
+   <button class="dno" id="dno" type="button">No date</button>
+   <p class="dtease" id="dtease"></p>
+  </div>
+  <div class="dcard dyes" id="dyes" hidden>
+   <svg class="bigheart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.2 1.7-2 3.2-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+   <h3 id="dyes-t">Anlaştık</h3>
+   <p>WhatsApp açıldı, mesaj hazır. Tek yapman gereken gönder'e basmak.</p>
+   <a class="dbtn" id="dwa" target="_blank" rel="noopener">WhatsApp'ı tekrar aç</a>
+  </div>
+ </div>
 </section>
 
 <style>
@@ -825,14 +860,14 @@ function frame(t){
  for(const b of NR.bu){b.x+=b.vx;b.y+=b.vy;b.vy+=.12;b.vx*=.98;b.l-=.016;c.globalAlpha=Math.max(0,b.l);c.fillStyle=`hsl(${b.h},95%,65%)`;heartPath(c,b.x,b.y,b.s);c.fill()}
  NR.bu=NR.bu.filter(b=>b.l>0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
 }
-const MSG=['Nur,','bu site sınavım için ama bu köşe sadece senin.','Ben sorularla boğuşurken yanımda olduğun, sabrın ve gülüşün için teşekkür ederim.','Seni çok seviyorum.'];
+const MSG=['Nur,','bin küsür soru çözdük ama hiçbirinin cevabı sen kadar net değil.','Antrenman ilkelerini ezberliyoruz ya, benimki çoktan belli: süreklilik ilkesi. Her gün, her set, hep sen.','20 Aralık\'ta o salona beraber gireceğiz, beraber çıkacağız. Sonra da hayatın bütün sınavlarına.','Seni seviyorum. Ciddi ciddi, no cap.'];
 let typeT=0;
 function typeMsg(){NR.typed=true;const box=$('#nmsg');box.classList.add('show');const full=MSG.join(' ');let i=0;clearInterval(typeT);
- if(reduce){box.innerHTML=`${esc(full)}<span class="sig">Berkay</span>`;return}
- typeT=setInterval(()=>{i++;box.innerHTML=esc(full.slice(0,i))+(i<full.length?'<span class="cur"></span>':'<span class="sig">Berkay</span>');if(i>=full.length)clearInterval(typeT)},45)}
+ if(reduce){box.innerHTML=`${esc(full)}<span class="sig">Berkay</span><button class="nmore" id="nmore">Bir sorum var</button>`;$('#nmore').onclick=openDate;return}
+ typeT=setInterval(()=>{i++;box.innerHTML=esc(full.slice(0,i))+(i<full.length?'<span class="cur"></span>':'<span class="sig">Berkay</span>');if(i>=full.length){clearInterval(typeT);setTimeout(()=>{if(NR.on&&!$('#nmsg .nmore')){box.insertAdjacentHTML('beforeend','<button class="nmore" id="nmore">Bir sorum var</button>');$('#nmore').onclick=openDate}},1200)}},42)}
 async function nurStart(){
  document.body.style.overflow='hidden';NR.on=true;NR.started=false;NR.typed=false;NR.si=0;NR.ps=[];NR.bu=[];NR.fl=[];
- $('#nintro').classList.remove('gone');$('#nmsg').classList.remove('show');$('#nmsg').innerHTML='';$('#nhint').classList.remove('show');
+ $('#nintro').classList.remove('gone');$('#nmsg').classList.remove('show');resetDate();$('#nmsg').innerHTML='';$('#nhint').classList.remove('show');
  try{await document.fonts.load('800 100px Outfit')}catch(e){}
  nurResize();cancelAnimationFrame(NR.raf);
  if(reduce){nx.fillStyle='#ff4d7e';heartPath(nx,NR.W/2,NR.H*.42-NR.W*.25,Math.min(NR.W*.5,300));nx.fill();return}
@@ -844,6 +879,32 @@ $('#nopen').onclick=()=>{$('#nintro').classList.add('gone');
 nc.addEventListener('pointerdown',e=>{if(!NR.started)return;const r=nc.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top)});
 $('#nclose').onclick=()=>go('ana');
 let nrt=0;window.addEventListener('resize',()=>{if(!NR.on)return;clearTimeout(nrt);nrt=setTimeout(nurResize,200)});
+
+// ---- date teklifi
+const WA_NUM='';// Berkay'ın numarası: ülke koduyla, başında + olmadan (ör. 905xxxxxxxxx)
+const DMSG={kahve:'Berkay, kahve date\'e EVET ☕💗 Yer ve saat senden. – Nur',gym:'Berkay, gym date\'e varım 🏋️‍♀️💗 Leg day mi push day mi, sen seç. – Nur'};
+const waLink=t=>`https://wa.me/${WA_NUM}?text=${encodeURIComponent(t)}`;
+$('#d-kahve').href=waLink(DMSG.kahve);$('#d-gym').href=waLink(DMSG.gym);
+const TEASE=['Hmm, o buton bozuk galiba','Bu şık sınavda da yok','Yanlış cevap, tekrar dene','Kaçtı… sence neden?','Sistem bu seçeneği kabul etmiyor','Nur, lütfen 🥺','Son şansın: kahve mi gym mi?'];
+let nTry=0,lastFlee=0;
+function resetDate(){nTry=0;$('.nmsg').style.visibility='';$('#ndate').hidden=true;$('#dcard').hidden=false;$('#dyes').hidden=true;const n=$('#dno');n.hidden=false;$('#dcard').insertBefore(n,$('#dtease'));n.classList.remove('run');n.style.left=n.style.top='';n.style.transform='';$('#dtease').textContent='';$$('.dbtn').forEach(b=>b.style.transform='')}
+function openDate(){$('#ndate').hidden=false;$('.nmsg').style.visibility='hidden';burst(NR.W/2,NR.H*.45,40)}
+function flee(e){if(e){e.preventDefault();e.stopPropagation()}
+ if(performance.now()-lastFlee<280)return;lastFlee=performance.now();
+ const n=$('#dno'),r=n.getBoundingClientRect();if(!n.classList.contains('run')){$('#v-nur').appendChild(n);n.style.left=r.left+'px';n.style.top=r.top+'px';n.classList.add('run');n.getBoundingClientRect()}
+ const W=innerWidth,H=innerHeight,m=16;let x,y,k=0;
+ do{x=m+Math.random()*(W-r.width-2*m);y=m+60+Math.random()*(H-r.height-2*m-60);k++}while(k<20&&Math.hypot(x-r.left,y-r.top)<140);
+ n.style.left=x+'px';n.style.top=y+'px';
+ nTry++;n.style.transform=`scale(${Math.max(.55,1-nTry*.06)})`;
+ $('#dtease').textContent=TEASE[Math.min(nTry-1,TEASE.length-1)];
+ const g=Math.min(1.07,1+nTry*.015);$$('#dcard .dbtn').forEach(b=>b.style.transform=`scale(${g})`)}
+const dno=$('#dno');
+['pointerenter','pointerdown','touchstart','focus','click'].forEach(ev=>dno.addEventListener(ev,flee,{passive:false}));
+$('#ndate').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=dno.getBoundingClientRect();if(Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))<90)flee()});
+$$('#dcard .dbtn').forEach(a=>a.addEventListener('click',()=>{const c=a.dataset.c;
+ $('#dwa').href=waLink(DMSG[c]);$('#dyes-t').textContent=c==='kahve'?'Kahve date onaylandı ☕':'Gym date onaylandı 💪';
+ setTimeout(()=>{$('#dcard').hidden=true;$('#dyes').hidden=false;dno.hidden=true},150);
+ for(let i=0;i<6;i++)setTimeout(()=>burst(Math.random()*NR.W,Math.random()*NR.H*.7,40),i*180)}));
 
 // ---- routing
 const TABS=['ana','konu','test','kartlar','yanlislar','nur'],views=['ana','konu','test','soru','sonuc','kartlar','yanlislar','nur'];
