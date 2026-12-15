@@ -46,6 +46,10 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .brand{display:flex;align-items:center;gap:10px;font:700 18px Outfit,sans-serif;color:#fff;text-decoration:none}
 .brand i{width:34px;height:34px;border-radius:10px;background:var(--or);display:grid;place-items:center}
 .brand i svg{width:20px;height:20px;stroke:#fff}
+.hright{display:flex;align-items:center;gap:10px}
+.nurbtn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,92,138,.14);animation:beat 1.6s ease-in-out infinite}
+.nurbtn svg{width:22px;height:22px;fill:#ff5c8a}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.16)}24%{transform:scale(.98)}36%{transform:scale(1.1)}}
 .tnav{display:flex;gap:4px;background:rgba(255,255,255,.07);padding:4px;border-radius:14px}
 .tnav a{color:#c9dbee;text-decoration:none;font-weight:600;font-size:15px;padding:9px 16px;border-radius:10px;display:flex;align-items:center;gap:7px;min-height:42px}
 .tnav a.on{background:#fff;color:var(--navy)}
@@ -86,13 +90,14 @@ body.compact .hero::before{opacity:.5}
  <div class="wrap">
   <div class="bar1">
    <a class="brand" href="#ana"><i><svg class="i" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg></i>Kademe 1</a>
+   <div class="hright"><a class="nurbtn" href="#nur" data-v="nur" aria-label="Nur için"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.2 1.7-2 3.2-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
    <nav class="tnav" aria-label="Bölümler">
     <a href="#ana" data-v="ana">Ana sayfa</a>
     <a href="#konu" data-v="konu">Konu anlatımı</a>
     <a href="#test" data-v="test">Test kur</a>
     <a href="#kartlar" data-v="kartlar">Kartlar</a>
     <a href="#yanlislar" data-v="yanlislar">Yanlışlar <b class="wc" hidden></b></a>
-   </nav>
+   </nav></div>
   </div>
   <div class="hgrid">
    <div>
@@ -414,6 +419,40 @@ legend{font:700 15px Outfit,sans-serif;margin-bottom:8px;padding:0}
 <section class="view" id="v-konu">
  <div class="kobar"><div class="korow"><button id="nprev" aria-label="Önceki ünite"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><select id="nunit" aria-label="Ünite seç"></select><button id="nnext" aria-label="Sonraki ünite"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div><nav class="toc" id="ntoc" aria-label="Bölümler"></nav></div>
  <div id="nbox"><div class="loading">Notlar yükleniyor…</div></div>
+</section>
+
+<style>
+#v-nur{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 90% at 50% 110%,#5b0f33 0%,#24061a 45%,#0d0310 100%);color:#fff;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#v-nur.on{display:block;animation:none}
+#nc{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.nclose{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:3;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:99px;min-height:42px;padding:0 16px}
+.nintro{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;text-align:center;gap:18px;padding:24px;transition:opacity .8s,transform .8s}
+.nintro.gone{opacity:0;transform:scale(1.15);pointer-events:none}
+.bigheart{width:min(150px,38vw);filter:drop-shadow(0 0 30px rgba(255,70,120,.7));animation:beat 1.4s ease-in-out infinite}
+.bigheart path{fill:#ff4d7e}
+.nintro h2{font:700 clamp(30px,7vw,52px)/1.05 Outfit,sans-serif;color:#fff}
+.nintro p{margin:0;color:#ffc2d4;font-size:17px}
+.nopen{background:#ff4d7e;border:0;color:#fff;font-size:18px;min-height:54px;padding:0 34px;border-radius:99px;box-shadow:0 10px 40px rgba(255,77,126,.5)}
+.nmsg{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));z-index:2;display:flex;justify-content:center;padding:0 18px;pointer-events:none}
+.nmsg div{max-width:560px;width:100%;background:rgba(20,4,16,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,120,160,.25);border-radius:22px;padding:18px 22px;font-size:clamp(16px,2.4vw,19px);line-height:1.55;min-height:3.4em;opacity:0;transform:translateY(20px);transition:opacity 1s,transform 1s}
+.nmsg div.show{opacity:1;transform:none}
+.nmsg .sig{display:block;text-align:right;color:#ff9ab8;font-family:Outfit,sans-serif;font-weight:600;margin-top:6px}
+.nmsg .cur{display:inline-block;width:2px;height:1.1em;background:#ff9ab8;vertical-align:-3px;margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.nhint{position:absolute;top:calc(22px + env(safe-area-inset-top));left:18px;z-index:2;font-size:13px;color:#ffb3c9;opacity:0;transition:opacity 1s}
+.nhint.show{opacity:.8}
+</style>
+<section class="view" id="v-nur" aria-label="Nur için">
+ <canvas id="nc"></canvas>
+ <button class="nclose" id="nclose">Kapat</button>
+ <div class="nhint" id="nhint">Ekrana dokun</div>
+ <div class="nintro" id="nintro">
+  <svg class="bigheart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.2 1.7-2 3.2-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+  <h2>Nur, bu köşe senin</h2>
+  <p>Küçük bir sürprizim var</p>
+  <button class="nopen" id="nopen">Aç</button>
+ </div>
+ <div class="nmsg"><div id="nmsg"></div></div>
 </section>
 
 <style>
@@ -742,15 +781,80 @@ $('#nunit').onchange=e=>{nState.key=e.target.value;renderNotes();window.scrollTo
 $('#nprev').onclick=()=>stepNote(-1);$('#nnext').onclick=()=>stepNote(1);
 $('#ntoc').addEventListener('click',e=>{const a=e.target.closest('a[data-j]');if(!a)return;e.preventDefault();e.stopPropagation();const h=document.getElementById('b'+a.dataset.j);if(h)h.scrollIntoView({behavior:'smooth',block:'start'})});
 
+// ---- Nur
+const NR={on:false,raf:0,ps:[],fl:[],bu:[],shapes:[],si:0,last:0,started:false,W:0,H:0,dpr:1,typed:false};
+const nc=$('#nc'),nx=nc.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function heartPath(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.3);c.bezierCurveTo(x,y,x-s*.5,y-s*.05,x-s*.5,y+s*.25);c.bezierCurveTo(x-s*.5,y+s*.55,x-s*.1,y+s*.7,x,y+s*.95);c.bezierCurveTo(x+s*.1,y+s*.7,x+s*.5,y+s*.55,x+s*.5,y+s*.25);c.bezierCurveTo(x+s*.5,y-s*.05,x,y,x,y+s*.3);c.closePath()}
+function sample(draw,maxN){
+ const W=NR.W,H=NR.H,o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');c.fillStyle='#fff';draw(c,W,H);
+ const d=c.getImageData(0,0,W,H).data;let step=4,pts=[];
+ for(;;){pts=[];for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step)if(d[(y*W+x)*4+3]>128)pts.push([x,y]);if(pts.length<=maxN||step>14)break;step++}
+ return pts}
+function textShape(lines){return sample((c,W,H)=>{const area=Math.min(W*.9,900);let fs=Math.min(H*.36/lines.length,240);c.font=`800 ${fs}px Outfit,sans-serif`;
+ const mw=Math.max(...lines.map(l=>c.measureText(l).width));if(mw>area){fs*=area/mw;c.font=`800 ${fs}px Outfit,sans-serif`}
+ c.textAlign='center';c.textBaseline='middle';const cy=H*.42,lh=fs*1.02;lines.forEach((l,i)=>c.fillText(l,W/2,cy+(i-(lines.length-1)/2)*lh))},NR.N)}
+function heartShape(){return sample((c,W,H)=>{const s=Math.min(W*.62,H*.5,460);heartPath(c,W/2,H*.42-s*.5,s);c.fill()},NR.N)}
+function nurResize(){
+ const dpr=Math.min(window.devicePixelRatio||1,2);NR.dpr=dpr;const r=nc.getBoundingClientRect();
+ NR.W=Math.max(1,Math.round(r.width));NR.H=Math.max(1,Math.round(r.height));nc.width=NR.W*dpr;nc.height=NR.H*dpr;nx.setTransform(dpr,0,0,dpr,0,0);
+ NR.N=NR.W<600?900:1300;
+ NR.shapes=[textShape(['Nur']),heartShape(),textShape(['Seni','seviyorum']),heartShape()];
+ if(NR.started)assign(NR.si)}
+const HUES=[340,350,330,355,10,45];
+function assign(i){const t=NR.shapes[i];if(!t||!t.length)return;
+ while(NR.ps.length<NR.N)NR.ps.push({x:Math.random()*NR.W,y:NR.H+Math.random()*200,vx:0,vy:0,h:HUES[Math.floor(Math.random()*HUES.length)],r:1.2+Math.random()*1.8,tx:0,ty:0,d:Math.random()*.06+.04});
+ const idx=shuffle([...t.keys()]);NR.ps.forEach((p,k)=>{const q=t[idx[k%idx.length]];p.tx=q[0]+(Math.random()-.5)*2;p.ty=q[1]+(Math.random()-.5)*2})}
+function burst(x,y,n=34){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*5;NR.bu.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:1,s:6+Math.random()*10,h:HUES[i%HUES.length]})}}
+function frame(t){
+ if(!NR.on)return;NR.raf=requestAnimationFrame(frame);
+ const W=NR.W,H=NR.H,c=nx;
+ c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,0.32)';c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';
+ // floating hearts
+ if(NR.fl.length<26&&Math.random()<.12)NR.fl.push({x:Math.random()*W,y:H+20,s:8+Math.random()*16,v:.4+Math.random()*1,w:Math.random()*6.28,a:.15+Math.random()*.35});
+ for(const f of NR.fl){f.y-=f.v;f.w+=.02;c.globalAlpha=f.a;c.fillStyle='#ff5c8a';heartPath(c,f.x+Math.sin(f.w)*14,f.y,f.s);c.fill()}
+ NR.fl=NR.fl.filter(f=>f.y>-40);c.globalAlpha=1;
+ if(NR.started){
+  if(t-NR.last>4200){NR.si=(NR.si+1)%NR.shapes.length;NR.last=t;assign(NR.si);if(NR.si===2&&!NR.typed)typeMsg()}
+  const beat=(NR.si%2===1)?1+0.045*Math.max(0,Math.sin(t/180))**8+0.03*Math.max(0,Math.sin(t/180-1.2))**8:1;
+  const cx=W/2,cy=H*.42;c.globalCompositeOperation='lighter';
+  for(const p of NR.ps){const tx=cx+(p.tx-cx)*beat,ty=cy+(p.ty-cy)*beat;p.vx=(p.vx+(tx-p.x)*p.d)*.82;p.vy=(p.vy+(ty-p.y)*p.d)*.82;p.x+=p.vx+(Math.random()-.5)*.4;p.y+=p.vy+(Math.random()-.5)*.4;
+   c.fillStyle=`hsla(${p.h},95%,66%,.85)`;c.beginPath();c.arc(p.x,p.y,p.r,0,6.283);c.fill()}
+ }
+ c.globalCompositeOperation='lighter';
+ for(const b of NR.bu){b.x+=b.vx;b.y+=b.vy;b.vy+=.12;b.vx*=.98;b.l-=.016;c.globalAlpha=Math.max(0,b.l);c.fillStyle=`hsl(${b.h},95%,65%)`;heartPath(c,b.x,b.y,b.s);c.fill()}
+ NR.bu=NR.bu.filter(b=>b.l>0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
+}
+const MSG=['Nur,','bu site sınavım için ama bu köşe sadece senin.','Ben sorularla boğuşurken yanımda olduğun, sabrın ve gülüşün için teşekkür ederim.','Seni çok seviyorum.'];
+let typeT=0;
+function typeMsg(){NR.typed=true;const box=$('#nmsg');box.classList.add('show');const full=MSG.join(' ');let i=0;clearInterval(typeT);
+ if(reduce){box.innerHTML=`${esc(full)}<span class="sig">Berkay</span>`;return}
+ typeT=setInterval(()=>{i++;box.innerHTML=esc(full.slice(0,i))+(i<full.length?'<span class="cur"></span>':'<span class="sig">Berkay</span>');if(i>=full.length)clearInterval(typeT)},45)}
+async function nurStart(){
+ document.body.style.overflow='hidden';NR.on=true;NR.started=false;NR.typed=false;NR.si=0;NR.ps=[];NR.bu=[];NR.fl=[];
+ $('#nintro').classList.remove('gone');$('#nmsg').classList.remove('show');$('#nmsg').innerHTML='';$('#nhint').classList.remove('show');
+ try{await document.fonts.load('800 100px Outfit')}catch(e){}
+ nurResize();cancelAnimationFrame(NR.raf);
+ if(reduce){nx.fillStyle='#ff4d7e';heartPath(nx,NR.W/2,NR.H*.42-NR.W*.25,Math.min(NR.W*.5,300));nx.fill();return}
+ NR.raf=requestAnimationFrame(frame)}
+function nurStop(){NR.on=false;cancelAnimationFrame(NR.raf);clearInterval(typeT);document.body.style.overflow=''}
+$('#nopen').onclick=()=>{$('#nintro').classList.add('gone');
+ if(reduce){typeMsg();return}
+ NR.started=true;NR.si=0;NR.last=performance.now();assign(0);burst(NR.W/2,NR.H*.5,60);setTimeout(()=>$('#nhint').classList.add('show'),2500)};
+nc.addEventListener('pointerdown',e=>{if(!NR.started)return;const r=nc.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top)});
+$('#nclose').onclick=()=>go('ana');
+let nrt=0;window.addEventListener('resize',()=>{if(!NR.on)return;clearTimeout(nrt);nrt=setTimeout(nurResize,200)});
+
 // ---- routing
-const TABS=['ana','konu','test','kartlar','yanlislar'],views=['ana','konu','test','soru','sonuc','kartlar','yanlislar'];
+const TABS=['ana','konu','test','kartlar','yanlislar','nur'],views=['ana','konu','test','soru','sonuc','kartlar','yanlislar','nur'];
 function go(v){if(TABS.includes(v)&&location.hash!=='#'+v){location.hash=v;return}show(v)}
 function show(v){
  if(v==='soru'&&!S)v='ana';
  views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
  $$('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
  document.body.classList.toggle('focus',v==='soru');document.body.classList.toggle('compact',v!=='ana');
- if(v==='ana')renderHome();if(v==='test'){renderHead();updMatch()}if(v==='kartlar'){renderHead();renderK()}if(v==='yanlislar')renderWrong();if(v==='konu')renderNotes();if(v==='sonuc')renderHead();
+ if(v==='ana')renderHome();if(v==='test'){renderHead();updMatch()}if(v==='kartlar'){renderHead();renderK()}if(v==='nur')nurStart();else if(NR.on)nurStop();
+ if(v==='yanlislar')renderWrong();if(v==='konu')renderNotes();if(v==='sonuc')renderHead();
 }
 function route(){const h=location.hash.slice(1);if(S){clearInterval(timer);S=null}show(TABS.includes(h)?h:'ana')}
 window.addEventListener('hashchange',route);
